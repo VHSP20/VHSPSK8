@@ -1,0 +1,443 @@
+/* ============================================
+   Fontes
+============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+/* ============================================
+   Reset & Base
+============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-text: #f2eefc;
+    --color-text-soft: #c4b9e0;
+    --color-accent: #b98aff;
+    --color-accent-glow: #d6b8ff;
+    --color-surface: rgba(20, 14, 38, 0.55);
+    --color-border: rgba(217, 189, 255, 0.18);
+    --shadow-glow: 0 0 60px rgba(185, 138, 255, 0.25);
+    --shadow-soft: 0 20px 50px rgba(5, 2, 15, 0.5);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text);
+    min-height: 100vh;
+    line-height: 1.5;
+    background-color: #0a0518;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Fundo específico de cada página */
+body.page-login {
+    background-image:
+        linear-gradient(180deg, rgba(5, 2, 15, 0.55) 0%, rgba(5, 2, 15, 0.75) 100%),
+        url("../imagem/324cc28460c2b9258cf5353e3ed54f14.jpg");
+}
+
+body.page-home {
+    background-image:
+        linear-gradient(180deg, rgba(5, 2, 15, 0.45) 0%, rgba(5, 2, 15, 0.8) 100%),
+        url("../imagem/bemvindo.jpg");
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* ============================================
+   Header
+============================================ */
+header {
+    padding: 32px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 60px;
+    color: var(--color-text);
+    text-shadow: 0 0 24px rgba(185, 138, 255, 0.5);
+    position: relative;
+    display: inline-block;
+}
+
+header h1::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin: 12px auto 0;
+    background: var(--color-accent);
+    border-radius: 2px;
+    box-shadow: 0 0 12px var(--color-accent-glow);
+}
+
+/* ============================================
+   Main
+============================================ */
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+}
+
+/* ============================================
+   Formulário de login (vidro fosco)
+============================================ */
+main form {
+    max-width: 380px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--color-border);
+    padding: 40px 36px;
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft), var(--shadow-glow);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-soft);
+    margin-top: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+form label:first-of-type {
+    margin-top: 0;
+}
+
+form input {
+    margin-top: 8px;
+    padding: 13px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.05);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+form input::placeholder {
+    color: var(--color-text-soft);
+    opacity: 0.6;
+}
+
+form input:focus {
+    border-color: var(--color-accent);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(185, 138, 255, 0.15);
+}
+
+form button {
+    margin-top: 28px;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #9a5cff 0%, #6a3fd6 100%);
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: filter 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    box-shadow: 0 0 20px rgba(154, 92, 255, 0.4);
+}
+
+form button:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 30px rgba(154, 92, 255, 0.6);
+}
+
+form button:active {
+    transform: scale(0.98);
+}
+
+/* ============================================
+   Página de boas-vindas
+============================================ */
+.welcomeimage {
+    text-align: center;
+    margin-bottom: 64px;
+}
+
+.welcomeimage img {
+    width: 100%;
+    max-width: 640px;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+}
+
+.welcomeimage p {
+    margin-top: 24px;
+    color: var(--color-text-soft);
+    font-size: 16px;
+}
+
+.welcomeimage p:first-of-type {
+    margin-top: 28px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* ============================================
+   Carrossel (100% CSS, sem JS)
+============================================ */
+.carrosel {
+    text-align: center;
+    padding: 24px 0;
+}
+
+.carrosel > p {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--color-text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.carrosel-viewport {
+    position: relative;
+    max-width: 560px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft), var(--shadow-glow);
+    border: 1px solid var(--color-border);
+}
+
+.carrosel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.carrosel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slide {
+    position: relative;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.carrosel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background: rgba(20, 14, 38, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--color-text);
+    font-size: 22px;
+    line-height: 1;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.carrosel-btn:hover {
+    background: rgba(185, 138, 255, 0.25);
+    box-shadow: 0 0 18px rgba(185, 138, 255, 0.4);
+}
+
+.carrosel-btn:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.carrosel-btn--prev {
+    left: 14px;
+}
+
+.carrosel-btn--next {
+    right: 14px;
+}
+
+.carrosel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.carrosel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-border);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.slide .instagram-link {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: rgba(20, 14, 38, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.slide .instagram-link:hover {
+    background: rgba(185, 138, 255, 0.25);
+    box-shadow: 0 0 18px rgba(185, 138, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Bolinha ativa: usa :has() pra "ler" qual slide está em :target */
+.carrosel:has(#slide1:target) .carrosel-dot:nth-child(1),
+.carrosel:has(#slide2:target) .carrosel-dot:nth-child(2),
+.carrosel:has(#slide3:target) .carrosel-dot:nth-child(3),
+.carrosel:has(#slide4:target) .carrosel-dot:nth-child(4) {
+    background: var(--color-accent);
+    box-shadow: 0 0 10px var(--color-accent-glow);
+    transform: scale(1.3);
+}
+
+/* Nenhum slide foi clicado ainda -> primeira bolinha fica ativa por padrão */
+.carrosel:not(:has(#slide1:target, #slide2:target, #slide3:target, #slide4:target)) .carrosel-dot:nth-child(1) {
+    background: var(--color-accent);
+    box-shadow: 0 0 10px var(--color-accent-glow);
+    transform: scale(1.3);
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    .slide img {
+        height: 280px;
+    }
+
+    .carrosel-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+}
+
+/* ============================================
+   Responsivo geral
+============================================ */
+@media (max-width: 480px) {
+    main form {
+        padding: 32px 24px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+/* ============================================
+   Footer
+============================================ */
+.footer {
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 13px;
+    color: var(--color-text-soft);
+}
+/* ============================================
+   Seção "Quem eu sou"
+============================================ */
+.conteiner-historia {
+    max-width: 720px;
+    margin: 80px auto 0;
+    background: var(--color-surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: var(--shadow-soft), var(--shadow-glow);
+}
+
+.conteiner-historia h1 {
+    font-size: 26px;
+    color: var(--color-text);
+    text-shadow: 0 0 24px rgba(185, 138, 255, 0.5);
+    margin-bottom: 28px;
+}
+
+.conteiner-historia img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent);
+    box-shadow: 0 0 30px rgba(185, 138, 255, 0.4);
+    margin-bottom: 28px;
+}
+
+.conteiner-historia p {
+    color: var(--color-text-soft);
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: left;
+    margin-top: 16px;
+}
+
+.conteiner-historia p:first-of-type {
+    margin-top: 0;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .conteiner-historia {
+        padding: 32px 24px;
+        margin-top: 56px;
+    }
+
+    .conteiner-historia img {
+        width: 120px;
+        height: 120px;
+    }
+}
